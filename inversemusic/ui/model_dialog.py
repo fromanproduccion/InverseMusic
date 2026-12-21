@@ -266,7 +266,7 @@ class ModelManagerDialog(QDialog):
         prog, args, env_extra = build_worker_command(
             task,
             self._payload_tmp,
-            prefer_ai_python=(task == "download_model"),
+            prefer_ai_python=False,
             preferred_python=self.ai_python_path(),
         )
         self._proc = QProcess(self)
