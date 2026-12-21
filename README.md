@@ -1,5 +1,7 @@
 # InverseMusic
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/fromanproduccion/InverseMusic/blob/main/colab/InverseMusic_Colab.ipynb)
+
 **Aplicación profesional de escritorio (macOS & Windows) para generar música original inspirada en una canción de referencia mediante Armonías Inversas (*Negative Harmony*), ACE-Step 1.5 XL (Licencia MIT) y Auditoría Anti-Copyright de 5 Ejes.**
 
 ![InverseMusic Studio UI](docs/inversemusic_studio_preview.png)
