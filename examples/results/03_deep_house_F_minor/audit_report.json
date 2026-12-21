@@ -1,0 +1,496 @@
+{
+  "audit": {
+    "overall_originality_pct": 79.5,
+    "risk_level": "LOW",
+    "risk_label_es": "BAJO RIESGO · ALTA ORIGINALIDAD",
+    "harmonic_distance_pct": 60.3,
+    "melodic_contour_distance_pct": 87.8,
+    "spectral_fingerprint_distance_pct": 68.6,
+    "rhythmic_distance_pct": 99.0,
+    "tonal_structural_divergence_pct": 100.0,
+    "chord_overlap_pct": 0.0,
+    "source_sha256": "fa975a0868f72244",
+    "output_sha256": "245a23946ff34d38",
+    "engine_used": "InverseMusic Studio Hybrid Synth (48 kHz · MIT)",
+    "model_license": "MIT (Integrado · 100% Local)",
+    "timestamp_utc": "2026-12-21T13:53:06Z",
+    "recommendations": [
+      "Excelente distancia armónica, melódica y espectral respecto al archivo de referencia."
+    ],
+    "legal_disclaimer": "Aviso legal transparente: InverseMusic no reutiliza muestras de audio del archivo original y aplica transformaciones armónicas, melódicas y tímbricas verificadas cuantitativamente para minimizar el riesgo de coincidencias de Content ID o similitud acústica. Sin embargo, la determinación jurídica de 'similitud sustancial' en derechos de autor depende de la legislación de cada jurisdicción; para lanzamientos comerciales se recomienda siempre una revisión auditiva humana final."
+  },
+  "source_dna": {
+    "source_path": "/home/antigravity/fromanproduccion/InverseMusic/examples/results/03_deep_house_F_minor/source_original.wav",
+    "duration_sec": 15.484,
+    "sample_rate": 48000,
+    "bpm": 123.0,
+    "time_signature": "4/4",
+    "key_root_pc": 8,
+    "key_mode": "major",
+    "key_name": "G# Major",
+    "key_confidence": 0.99,
+    "chords": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 1.951,
+        "bar_index": 0,
+        "root_pc": 5,
+        "quality": "min7",
+        "confidence": 0.983,
+        "pitch_classes": [
+          0,
+          3,
+          5,
+          8
+        ],
+        "roman_numeral": "",
+        "symbol": "Fm7"
+      },
+      {
+        "start_sec": 1.951,
+        "end_sec": 3.902,
+        "bar_index": 1,
+        "root_pc": 1,
+        "quality": "maj7",
+        "confidence": 0.829,
+        "pitch_classes": [
+          0,
+          1,
+          5,
+          8
+        ],
+        "roman_numeral": "",
+        "symbol": "C#maj7"
+      },
+      {
+        "start_sec": 3.902,
+        "end_sec": 5.854,
+        "bar_index": 2,
+        "root_pc": 8,
+        "quality": "maj",
+        "confidence": 0.846,
+        "pitch_classes": [
+          0,
+          3,
+          8
+        ],
+        "roman_numeral": "",
+        "symbol": "G#"
+      },
+      {
+        "start_sec": 5.854,
+        "end_sec": 7.805,
+        "bar_index": 3,
+        "root_pc": 3,
+        "quality": "maj",
+        "confidence": 0.894,
+        "pitch_classes": [
+          3,
+          7,
+          10
+        ],
+        "roman_numeral": "",
+        "symbol": "D#"
+      },
+      {
+        "start_sec": 7.805,
+        "end_sec": 9.756,
+        "bar_index": 4,
+        "root_pc": 5,
+        "quality": "min",
+        "confidence": 0.972,
+        "pitch_classes": [
+          0,
+          5,
+          8
+        ],
+        "roman_numeral": "",
+        "symbol": "Fm"
+      },
+      {
+        "start_sec": 9.756,
+        "end_sec": 11.707,
+        "bar_index": 5,
+        "root_pc": 1,
+        "quality": "sus2",
+        "confidence": 0.847,
+        "pitch_classes": [
+          1,
+          3,
+          8
+        ],
+        "roman_numeral": "",
+        "symbol": "C#sus2"
+      },
+      {
+        "start_sec": 11.707,
+        "end_sec": 13.659,
+        "bar_index": 6,
+        "root_pc": 8,
+        "quality": "sus2",
+        "confidence": 0.822,
+        "pitch_classes": [
+          3,
+          8,
+          10
+        ],
+        "roman_numeral": "",
+        "symbol": "G#sus2"
+      },
+      {
+        "start_sec": 13.659,
+        "end_sec": 15.484,
+        "bar_index": 7,
+        "root_pc": 8,
+        "quality": "sus2",
+        "confidence": 0.853,
+        "pitch_classes": [
+          3,
+          8,
+          10
+        ],
+        "roman_numeral": "",
+        "symbol": "G#sus2"
+      }
+    ],
+    "melody": [
+      {
+        "start_sec": 0.0,
+        "end_sec": 0.732,
+        "midi_pitch": 68,
+        "velocity": 96
+      },
+      {
+        "start_sec": 0.732,
+        "end_sec": 1.463,
+        "midi_pitch": 72,
+        "velocity": 105
+      },
+      {
+        "start_sec": 1.463,
+        "end_sec": 1.951,
+        "midi_pitch": 75,
+        "velocity": 103
+      },
+      {
+        "start_sec": 1.951,
+        "end_sec": 2.683,
+        "midi_pitch": 73,
+        "velocity": 102
+      },
+      {
+        "start_sec": 2.683,
+        "end_sec": 2.927,
+        "midi_pitch": 73,
+        "velocity": 80
+      },
+      {
+        "start_sec": 2.927,
+        "end_sec": 3.902,
+        "midi_pitch": 72,
+        "velocity": 107
+      },
+      {
+        "start_sec": 3.902,
+        "end_sec": 4.634,
+        "midi_pitch": 68,
+        "velocity": 106
+      },
+      {
+        "start_sec": 4.634,
+        "end_sec": 5.366,
+        "midi_pitch": 72,
+        "velocity": 106
+      },
+      {
+        "start_sec": 5.366,
+        "end_sec": 5.854,
+        "midi_pitch": 70,
+        "velocity": 103
+      },
+      {
+        "start_sec": 5.854,
+        "end_sec": 6.829,
+        "midi_pitch": 67,
+        "velocity": 106
+      },
+      {
+        "start_sec": 6.829,
+        "end_sec": 7.561,
+        "midi_pitch": 70,
+        "velocity": 103
+      },
+      {
+        "start_sec": 7.561,
+        "end_sec": 7.805,
+        "midi_pitch": 70,
+        "velocity": 75
+      },
+      {
+        "start_sec": 7.805,
+        "end_sec": 8.537,
+        "midi_pitch": 68,
+        "velocity": 106
+      },
+      {
+        "start_sec": 8.537,
+        "end_sec": 9.268,
+        "midi_pitch": 72,
+        "velocity": 105
+      },
+      {
+        "start_sec": 9.268,
+        "end_sec": 9.756,
+        "midi_pitch": 77,
+        "velocity": 105
+      },
+      {
+        "start_sec": 9.756,
+        "end_sec": 10.488,
+        "midi_pitch": 75,
+        "velocity": 97
+      },
+      {
+        "start_sec": 10.488,
+        "end_sec": 11.463,
+        "midi_pitch": 73,
+        "velocity": 79
+      },
+      {
+        "start_sec": 11.463,
+        "end_sec": 12.195,
+        "midi_pitch": 72,
+        "velocity": 80
+      },
+      {
+        "start_sec": 12.195,
+        "end_sec": 12.439,
+        "midi_pitch": 72,
+        "velocity": 88
+      },
+      {
+        "start_sec": 12.439,
+        "end_sec": 13.171,
+        "midi_pitch": 70,
+        "velocity": 81
+      },
+      {
+        "start_sec": 13.171,
+        "end_sec": 13.415,
+        "midi_pitch": 70,
+        "velocity": 85
+      },
+      {
+        "start_sec": 13.415,
+        "end_sec": 14.39,
+        "midi_pitch": 68,
+        "velocity": 81
+      },
+      {
+        "start_sec": 14.39,
+        "end_sec": 15.122,
+        "midi_pitch": 68,
+        "velocity": 81
+      },
+      {
+        "start_sec": 15.122,
+        "end_sec": 15.484,
+        "midi_pitch": 58,
+        "velocity": 72
+      }
+    ],
+    "sections": [
+      {
+        "label": "Verse",
+        "start_sec": 0.0,
+        "end_sec": 7.805,
+        "start_bar": 0,
+        "end_bar": 4,
+        "energy": 0.98
+      },
+      {
+        "label": "Verse",
+        "start_sec": 7.805,
+        "end_sec": 15.484,
+        "start_bar": 4,
+        "end_bar": 8,
+        "energy": 0.95
+      }
+    ],
+    "brightness_hz": 437.2,
+    "percussive_ratio": 0.099,
+    "stereo_width": 0.072,
+    "dynamic_range_db": 12.09,
+    "rms_energy": 0.1561,
+    "style_tags": [
+      "upbeat pop",
+      "warm analog tone",
+      "lush atmospheric pads",
+      "expressive dynamics"
+    ],
+    "mood_descriptor": "uplifting, luminous, melodic",
+    "chroma_summary": [
+      0.4949,
+      0.3111,
+      0.0976,
+      0.3329,
+      0.1035,
+      0.2626,
+      0.0486,
+      0.1791,
+      0.5516,
+      0.0425,
+      0.3431,
+      0.0009
+    ]
+  },
+  "transformed_blueprint": {
+    "strategy": "anti_match_pro",
+    "strategy_name": "Anti-Copyright Pro (Inversión Total)",
+    "source_key": "G# Major",
+    "target_key": "B Minor",
+    "target_key_root_pc": 11,
+    "target_key_mode": "minor",
+    "source_bpm": 123.0,
+    "target_bpm": 129.8,
+    "duration_sec": 14.673,
+    "time_signature": "4/4",
+    "axis_map": {
+      "tonic_pc": 8,
+      "dominant_pc": 3,
+      "axis_label": "Eje G#/D# (entre B y C)",
+      "pairs": [
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "mapping": {
+        "0": 11,
+        "1": 10,
+        "2": 9,
+        "3": 8,
+        "4": 7,
+        "5": 6,
+        "6": 5,
+        "7": 4,
+        "8": 3,
+        "9": 2,
+        "10": 1,
+        "11": 0
+      }
+    },
+    "chord_comparison": [
+      {
+        "bar": 1,
+        "start_sec": 0.0,
+        "end_sec": 1.951,
+        "original": "Fm7",
+        "original_roman": "vi7",
+        "inverted": "Bm7",
+        "inverted_roman": "i7"
+      },
+      {
+        "bar": 2,
+        "start_sec": 1.951,
+        "end_sec": 3.902,
+        "original": "C#maj7",
+        "original_roman": "IVmaj7",
+        "inverted": "Dmaj7",
+        "inverted_roman": "bIIImaj7"
+      },
+      {
+        "bar": 3,
+        "start_sec": 3.902,
+        "end_sec": 5.854,
+        "original": "G#",
+        "original_roman": "I",
+        "inverted": "Bm",
+        "inverted_roman": "i"
+      },
+      {
+        "bar": 4,
+        "start_sec": 5.854,
+        "end_sec": 7.805,
+        "original": "D#",
+        "original_roman": "V",
+        "inverted": "Em",
+        "inverted_roman": "iv"
+      },
+      {
+        "bar": 5,
+        "start_sec": 7.805,
+        "end_sec": 9.756,
+        "original": "Fm",
+        "original_roman": "vi",
+        "inverted": "D",
+        "inverted_roman": "bIII"
+      },
+      {
+        "bar": 6,
+        "start_sec": 9.756,
+        "end_sec": 11.707,
+        "original": "C#sus2",
+        "original_roman": "IVsus2",
+        "inverted": "F#sus4",
+        "inverted_roman": "Vsus4"
+      },
+      {
+        "bar": 7,
+        "start_sec": 11.707,
+        "end_sec": 13.659,
+        "original": "G#sus2",
+        "original_roman": "Isus2",
+        "inverted": "Bsus4",
+        "inverted_roman": "Isus4"
+      },
+      {
+        "bar": 8,
+        "start_sec": 13.659,
+        "end_sec": 15.484,
+        "original": "G#sus2",
+        "original_roman": "Isus2",
+        "inverted": "Bsus4",
+        "inverted_roman": "Isus4"
+      }
+    ],
+    "arrangement_style": "Melodic Deep House & Chill Club",
+    "ace_step_prompt": "Melodic Deep House & Chill Club, hypnotic warm chord stabs, rolling deep sub-bass, crisp four-on-the-floor kick and shuffled hi-hats, atmospheric vocal-chop textures, clean club stereo width, polished modern master, sophisticated, bittersweet, emotionally rich, fresh original melody, key of B Minor, 130 BPM, original chord progression (Bm7 - Dmaj7 - Bm - Em - D - F#sus4) built with Anti-Copyright Pro (Inversión Total), studio quality 48kHz stereo mix, crisp separation, professional mastering, instrumental",
+    "ace_step_lyrics_structure": "[Verse - Bm7 | Dmaj7 | Bm | Em]\n(instrumental melodic variation)\n[Verse - D | F#sus4 | Bsus4 | Bsus4]\n(instrumental melodic variation)",
+    "transformation_notes": [
+      "Estrategia: Anti-Copyright Pro (Inversión Total) (Eje G#/D# (entre B y C)).",
+      "Tonalidad transformada: G# Major → B Minor (transposición +3 semitonos).",
+      "Tempo ajustado: 123.0 BPM → 129.8 BPM (+5.5%).",
+      "Contorno melódico: Espejado alrededor del eje + cuantizado a la nueva armonía (desplazamiento rítmico 0.50 tiempos).",
+      "Re-orquestación tímbrica: Melodic Deep House & Chill Club (0% reutilización de audio original)."
+    ]
+  },
+  "mastering": {
+    "target_lufs": -14.0,
+    "integrated_lufs": -14.01,
+    "true_peak_dbtp": -2.54,
+    "crest_factor_db": 13.77,
+    "stereo_width": 0.17,
+    "gain_applied_db": -0.72
+  }
+}

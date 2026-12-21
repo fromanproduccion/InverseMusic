@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inversemusic"
+version = "1.0.0"
+description = "Aplicación profesional multiplataforma (macOS & Windows) para generar música original mediante Armonías Inversas (Negative Harmony + ACE-Step 1.5 XL MIT) con auditoría anti-copyright y mastering de estudio."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "fromanproduccion"}
+]
+dependencies = [
+    "PySide6>=6.6.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "soundfile>=0.12.1",
+]
+
+[project.optional-dependencies]
+media = [
+    "av>=12.0.0",
+]
+ai = [
+    "torch>=2.3.0",
+    "torchaudio>=2.3.0",
+    "diffusers>=0.32.0",
+    "transformers>=4.46.0",
+    "accelerate>=0.34.0",
+    "huggingface-hub>=0.26.0",
+    "safetensors>=0.4.5",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+inversemusic = "inversemusic.main:main"
+inversemusic-cli = "inversemusic.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["inversemusic*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

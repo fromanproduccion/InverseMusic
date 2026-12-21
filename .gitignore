@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+pkg_root/
+pkg_scripts/
+dmg_root/
+*.spec
+.inversemusic_cache/

@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "01_pop_synth_anthem_C_major",
+    "title": "Pop-Synth Anthem (C Major → Eb Minor · Anti-Copyright Pro)",
+    "elapsed_sec": 1.7,
+    "source_key": "C Major",
+    "target_key": "D# Minor",
+    "source_bpm": 123.0,
+    "target_bpm": 130.4,
+    "strategy": "Anti-Copyright Pro (Inversión Total)",
+    "arrangement_style": "Analog Synthwave & Neon Pop",
+    "chord_pairs_first_4": [
+      "C (I) → D#m (i)",
+      "G (V) → G#m (iv)",
+      "Am (vi) → F# (bIII)",
+      "F (IV) → A#m (v)"
+    ],
+    "audit": {
+      "overall_originality_pct": 79.0,
+      "risk_level": "LOW",
+      "risk_label_es": "BAJO RIESGO · ALTA ORIGINALIDAD",
+      "harmonic_distance_pct": 60.0,
+      "melodic_contour_distance_pct": 88.8,
+      "spectral_fingerprint_distance_pct": 67.0,
+      "rhythmic_distance_pct": 96.1,
+      "tonal_structural_divergence_pct": 100.0,
+      "chord_overlap_pct": 0.0,
+      "source_sha256": "53d16e280e4f4b07",
+      "output_sha256": "afa1f32c668b1bde",
+      "engine_used": "InverseMusic Studio Hybrid Synth (48 kHz · MIT)",
+      "model_license": "MIT (Integrado · 100% Local)",
+      "timestamp_utc": "2026-12-21T13:52:59Z",
+      "recommendations": [
+        "Excelente distancia armónica, melódica y espectral respecto al archivo de referencia."
+      ],
+      "legal_disclaimer": "Aviso legal transparente: InverseMusic no reutiliza muestras de audio del archivo original y aplica transformaciones armónicas, melódicas y tímbricas verificadas cuantitativamente para minimizar el riesgo de coincidencias de Content ID o similitud acústica. Sin embargo, la determinación jurídica de 'similitud sustancial' en derechos de autor depende de la legislación de cada jurisdicción; para lanzamientos comerciales se recomienda siempre una revisión auditiva humana final."
+    },
+    "mastering": {
+      "target_lufs": -14.0,
+      "integrated_lufs": -14.02,
+      "true_peak_dbtp": -2.44,
+      "crest_factor_db": 13.93,
+      "stereo_width": 0.18,
+      "gain_applied_db": -1.34
+    },
+    "ace_step_prompt": "Analog Synthwave & Neon Pop, lush analog poly-synths, Juno chorus pads, warm Rhodes electric piano, punchy 80s-modern hybrid drums, deep Moog sub-bass, shimmering stereo arpeggios, wide studio master, sophisticated, bittersweet, emotionally rich, fresh original melody, key of D# Minor, 130 BPM, original chord progression (D#m - G#m - F# - A#m - F# - G#m) built with Anti-Copyright Pro (Inversión Total), studio quality 48kHz stereo mix, crisp separation, professional mastering, instrumental",
+    "midi_path": "examples/results/01_pop_synth_anthem_C_major/inverse_arrangement.mid",
+    "audit_md_path": "examples/results/01_pop_synth_anthem_C_major/audit_report.md",
+    "source_ogg": "examples/results/01_pop_synth_anthem_C_major/source_original.ogg",
+    "master_ogg": "examples/results/01_pop_synth_anthem_C_major/inverse_master.ogg"
+  },
+  {
+    "slug": "02_cinematic_lofi_A_minor",
+    "title": "Cinematic Lo-Fi Ballad (A Minor → C Major · Armonía Negativa)",
+    "elapsed_sec": 2.34,
+    "source_key": "C Major",
+    "target_key": "D# Minor",
+    "source_bpm": 89.1,
+    "target_bpm": 94.0,
+    "strategy": "Armonía Negativa (Levy / Collier)",
+    "arrangement_style": "Modern Neo-Soul & Rhodes Groove",
+    "chord_pairs_first_4": [
+      "Am (vi) → F# (bIII)",
+      "F (IV) → A#m (v)",
+      "Csus2 (Isus2) → D#sus4 (Isus4)",
+      "G (V) → G#m (iv)"
+    ],
+    "audit": {
+      "overall_originality_pct": 78.5,
+      "risk_level": "LOW",
+      "risk_label_es": "BAJO RIESGO · ALTA ORIGINALIDAD",
+      "harmonic_distance_pct": 63.3,
+      "melodic_contour_distance_pct": 81.6,
+      "spectral_fingerprint_distance_pct": 69.8,
+      "rhythmic_distance_pct": 95.7,
+      "tonal_structural_divergence_pct": 100.0,
+      "chord_overlap_pct": 0.0,
+      "source_sha256": "8f19ec0fc9037bed",
+      "output_sha256": "e72bd24b52868790",
+      "engine_used": "InverseMusic Studio Hybrid Synth (48 kHz · MIT)",
+      "model_license": "MIT (Integrado · 100% Local)",
+      "timestamp_utc": "2026-12-21T13:53:03Z",
+      "recommendations": [
+        "Excelente distancia armónica, melódica y espectral respecto al archivo de referencia."
+      ],
+      "legal_disclaimer": "Aviso legal transparente: InverseMusic no reutiliza muestras de audio del archivo original y aplica transformaciones armónicas, melódicas y tímbricas verificadas cuantitativamente para minimizar el riesgo de coincidencias de Content ID o similitud acústica. Sin embargo, la determinación jurídica de 'similitud sustancial' en derechos de autor depende de la legislación de cada jurisdicción; para lanzamientos comerciales se recomienda siempre una revisión auditiva humana final."
+    },
+    "mastering": {
+      "target_lufs": -14.0,
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -2.03,
+      "crest_factor_db": 14.32,
+      "stereo_width": 0.19,
+      "gain_applied_db": -1.3
+    },
+    "ace_step_prompt": "Modern Neo-Soul & Rhodes Groove, warm Fender Rhodes electric piano, silky jazz-inflected inverted harmonies, deep round fingered bass, crisp pocket drums with subtle swing, airy guitar harmonics, analog tape warmth, sophisticated, bittersweet, emotionally rich, fresh original melody, key of D# Minor, 94 BPM, original chord progression (F# - A#m - D#sus4 - G#m - F# - F#maj7) built with Armonía Negativa (Levy / Collier), studio quality 48kHz stereo mix, crisp separation, professional mastering, instrumental",
+    "midi_path": "examples/results/02_cinematic_lofi_A_minor/inverse_arrangement.mid",
+    "audit_md_path": "examples/results/02_cinematic_lofi_A_minor/audit_report.md",
+    "source_ogg": "examples/results/02_cinematic_lofi_A_minor/source_original.ogg",
+    "master_ogg": "examples/results/02_cinematic_lofi_A_minor/inverse_master.ogg"
+  },
+  {
+    "slug": "03_deep_house_F_minor",
+    "title": "Electronic Deep House (F Minor → G# Major · Anti-Copyright Pro)",
+    "elapsed_sec": 1.65,
+    "source_key": "G# Major",
+    "target_key": "B Minor",
+    "source_bpm": 123.0,
+    "target_bpm": 129.8,
+    "strategy": "Anti-Copyright Pro (Inversión Total)",
+    "arrangement_style": "Melodic Deep House & Chill Club",
+    "chord_pairs_first_4": [
+      "Fm7 (vi7) → Bm7 (i7)",
+      "C#maj7 (IVmaj7) → Dmaj7 (bIIImaj7)",
+      "G# (I) → Bm (i)",
+      "D# (V) → Em (iv)"
+    ],
+    "audit": {
+      "overall_originality_pct": 79.5,
+      "risk_level": "LOW",
+      "risk_label_es": "BAJO RIESGO · ALTA ORIGINALIDAD",
+      "harmonic_distance_pct": 60.3,
+      "melodic_contour_distance_pct": 87.8,
+      "spectral_fingerprint_distance_pct": 68.6,
+      "rhythmic_distance_pct": 99.0,
+      "tonal_structural_divergence_pct": 100.0,
+      "chord_overlap_pct": 0.0,
+      "source_sha256": "fa975a0868f72244",
+      "output_sha256": "245a23946ff34d38",
+      "engine_used": "InverseMusic Studio Hybrid Synth (48 kHz · MIT)",
+      "model_license": "MIT (Integrado · 100% Local)",
+      "timestamp_utc": "2026-12-21T13:53:06Z",
+      "recommendations": [
+        "Excelente distancia armónica, melódica y espectral respecto al archivo de referencia."
+      ],
+      "legal_disclaimer": "Aviso legal transparente: InverseMusic no reutiliza muestras de audio del archivo original y aplica transformaciones armónicas, melódicas y tímbricas verificadas cuantitativamente para minimizar el riesgo de coincidencias de Content ID o similitud acústica. Sin embargo, la determinación jurídica de 'similitud sustancial' en derechos de autor depende de la legislación de cada jurisdicción; para lanzamientos comerciales se recomienda siempre una revisión auditiva humana final."
+    },
+    "mastering": {
+      "target_lufs": -14.0,
+      "integrated_lufs": -14.01,
+      "true_peak_dbtp": -2.54,
+      "crest_factor_db": 13.77,
+      "stereo_width": 0.17,
+      "gain_applied_db": -0.72
+    },
+    "ace_step_prompt": "Melodic Deep House & Chill Club, hypnotic warm chord stabs, rolling deep sub-bass, crisp four-on-the-floor kick and shuffled hi-hats, atmospheric vocal-chop textures, clean club stereo width, polished modern master, sophisticated, bittersweet, emotionally rich, fresh original melody, key of B Minor, 130 BPM, original chord progression (Bm7 - Dmaj7 - Bm - Em - D - F#sus4) built with Anti-Copyright Pro (Inversión Total), studio quality 48kHz stereo mix, crisp separation, professional mastering, instrumental",
+    "midi_path": "examples/results/03_deep_house_F_minor/inverse_arrangement.mid",
+    "audit_md_path": "examples/results/03_deep_house_F_minor/audit_report.md",
+    "source_ogg": "examples/results/03_deep_house_F_minor/source_original.ogg",
+    "master_ogg": "examples/results/03_deep_house_F_minor/inverse_master.ogg"
+  }
+]

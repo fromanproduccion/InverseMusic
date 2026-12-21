@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ -d "/Applications/InverseMusic.app" ]; then
+    xattr -dr com.apple.quarantine "/Applications/InverseMusic.app" 2>/dev/null || true
+fi
+
+exit 0
