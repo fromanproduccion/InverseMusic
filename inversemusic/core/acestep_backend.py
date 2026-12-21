@@ -182,7 +182,8 @@ def import_model_folder(
         raise ValueError(
             f"La carpeta '{src}' no contiene archivos de modelo válidos (.safetensors, .bin o model_index.json)."
         )
-    dest_root = get_app_models_dir() if getattr(os, "name", "") != "" else get_models_root()
+    env_dir = os.environ.get("INVERSEMUSIC_MODELS_DIR")
+    dest_root = Path(env_dir) if env_dir else get_app_models_dir()
     # Si se puede escribir junto al programa, usamos `<programa>/models/`; si no (ej. /Applications sin permisos), `~/.inversemusic/models/`
     try:
         dest_root.mkdir(parents=True, exist_ok=True)
