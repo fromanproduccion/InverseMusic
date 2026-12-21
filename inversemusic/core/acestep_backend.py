@@ -89,9 +89,42 @@ MODEL_CATALOG: List[ModelSpec] = [
 ]
 
 
-def get_models_root() -> Path:
+def get_app_models_dir() -> Path:
+    """Carpeta `models/` junto al ejecutable del programa (Windows .exe / macOS .app) o raíz del repo."""
+    from inversemusic.core.runtime_python import get_app_base_dir
+
+    return get_app_base_dir() / "models"
+
+
+def get_model_search_dirs() -> List[Path]:
+    """Rutas donde InverseMusic busca pesos descargados, en orden de prioridad."""
+    dirs: List[Path] = []
     env_dir = os.environ.get("INVERSEMUSIC_MODELS_DIR")
-    root = Path(env_dir) if env_dir else Path.home() / ".inversemusic" / "models"
+    if env_dir:
+        dirs.append(Path(env_dir))
+    dirs.append(get_app_models_dir())
+    dirs.append(Path.home() / ".inversemusic" / "models")
+    # Deduplicar preservando orden
+    unique: List[Path] = []
+    seen = set()
+    for d in dirs:
+        key = str(d.resolve()) if d.exists() else str(d)
+        if key not in seen:
+            seen.add(key)
+            unique.append(d)
+    return unique
+
+
+def get_models_root() -> Path:
+    """Carpeta principal donde se guardan/importan modelos (prioriza `models/` junto al programa si ya existe)."""
+    app_models = get_app_models_dir()
+    env_dir = os.environ.get("INVERSEMUSIC_MODELS_DIR")
+    if env_dir:
+        root = Path(env_dir)
+    elif app_models.exists():
+        root = app_models
+    else:
+        root = Path.home() / ".inversemusic" / "models"
     root.mkdir(parents=True, exist_ok=True)
     return root
 
@@ -103,14 +136,75 @@ def get_model_spec(model_id: str) -> ModelSpec:
     return MODEL_CATALOG[-1]
 
 
-def is_model_installed(model_id: str) -> bool:
+def _dir_has_model_weights(target: Path) -> bool:
+    if not target.exists() or not target.is_dir():
+        return False
+    return (
+        any(target.rglob("*.safetensors"))
+        or any(target.rglob("model_index.json"))
+        or any(target.rglob("*.bin"))
+    )
+
+
+def find_installed_model_dir(model_id: str) -> Optional[Path]:
+    """Busca la carpeta instalada de un modelo en `<programa>/models/` o `~/.inversemusic/models/`."""
     spec = get_model_spec(model_id)
     if spec.id == "studio-hybrid-synth":
+        return get_models_root()
+    for base in get_model_search_dirs():
+        candidate = base / spec.local_dir_name
+        if _dir_has_model_weights(candidate):
+            return candidate
+        # También acepta si pusieron el nombre de repo Hugging Face directamente
+        alt = base / spec.hf_repo.split("/")[-1]
+        if _dir_has_model_weights(alt):
+            return alt
+    return None
+
+
+def is_model_installed(model_id: str) -> bool:
+    if model_id == "studio-hybrid-synth":
         return True
-    target = get_models_root() / spec.local_dir_name
-    if not target.exists():
-        return False
-    return any(target.rglob("*.safetensors")) or any(target.rglob("model_index.json"))
+    return find_installed_model_dir(model_id) is not None
+
+
+def import_model_folder(
+    model_id: str,
+    source_folder: str | Path,
+    progress_cb: Optional[Callable[[float, str], None]] = None,
+) -> Path:
+    """Importa una carpeta de modelo descargada manualmente a la carpeta de modelos del programa."""
+    import shutil
+
+    spec = get_model_spec(model_id)
+    src = Path(source_folder)
+    if not _dir_has_model_weights(src):
+        raise ValueError(
+            f"La carpeta '{src}' no contiene archivos de modelo válidos (.safetensors, .bin o model_index.json)."
+        )
+    dest_root = get_app_models_dir() if getattr(os, "name", "") != "" else get_models_root()
+    # Si se puede escribir junto al programa, usamos `<programa>/models/`; si no (ej. /Applications sin permisos), `~/.inversemusic/models/`
+    try:
+        dest_root.mkdir(parents=True, exist_ok=True)
+        test_probe = dest_root / ".write_test"
+        test_probe.write_text("ok", encoding="utf-8")
+        test_probe.unlink(missing_ok=True)
+    except Exception:
+        dest_root = Path.home() / ".inversemusic" / "models"
+        dest_root.mkdir(parents=True, exist_ok=True)
+
+    dest = dest_root / spec.local_dir_name
+    if src.resolve() == dest.resolve():
+        return dest
+
+    if progress_cb:
+        progress_cb(0.2, f"Copiando {spec.name} a {dest}...")
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(src, dest)
+    if progress_cb:
+        progress_cb(1.0, f"{spec.name} importado correctamente en {dest}")
+    return dest
 
 
 def download_model(
@@ -215,7 +309,7 @@ def _generate_via_native_acestep(
     if progress_cb:
         progress_cb(0.20, f"Cargando {spec.name} en {device.backend.upper()}...")
 
-    model_dir = get_models_root() / spec.local_dir_name
+    model_dir = find_installed_model_dir(spec.id) or (get_models_root() / spec.local_dir_name)
     dit = AceStepHandler()
     dit.initialize_service(
         project_root=str(model_dir),
@@ -268,8 +362,8 @@ def _generate_via_diffusers(
     import torch  # type: ignore
     from diffusers import AceStepPipeline  # type: ignore
 
-    model_dir = get_models_root() / spec.local_dir_name
-    source = str(model_dir) if is_model_installed(spec.id) else spec.hf_repo
+    installed_dir = find_installed_model_dir(spec.id)
+    source = str(installed_dir) if installed_dir is not None else spec.hf_repo
 
     dtype_map = {
         "bfloat16": torch.bfloat16,

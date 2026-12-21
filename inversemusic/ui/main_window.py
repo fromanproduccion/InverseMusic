@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Optional
 
-from PySide6.QtCore import QProcess, Qt
+from PySide6.QtCore import QProcess, QProcessEnvironment, Qt
 from PySide6.QtGui import QDragEnterEvent, QDropEvent
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -46,6 +46,7 @@ from inversemusic.core.harmony_engine import (
 )
 from inversemusic.core.mastering import MasteringReport
 from inversemusic.core.mir_analyzer import ChordEvent, MelodyNote, MusicalDNA, SectionEvent, analyze_audio
+from inversemusic.core.runtime_python import build_worker_command
 from inversemusic.ui.audio_player import AudioABPlayer
 from inversemusic.ui.audit_panel import AuditPanelWidget
 from inversemusic.ui.chord_timeline import ChordTimelineWidget
@@ -67,6 +68,7 @@ class MainWindow(QMainWindow):
 
         self._device: DeviceProfile = detect_device_profile()
         self._remote_api_url: str = ""
+        self._ai_python_path: str = ""
         self._source_path: Optional[Path] = None
         self._dna: Optional[MusicalDNA] = None
         self._blueprint: Optional[TransformedBlueprint] = None
@@ -521,9 +523,10 @@ class MainWindow(QMainWindow):
         self._log_box.setPlainText("\n".join(self._blueprint.transformation_notes))
 
     def _open_model_manager(self) -> None:
-        dlg = ModelManagerDialog(self._device, self._remote_api_url, self)
+        dlg = ModelManagerDialog(self._device, self._remote_api_url, self._ai_python_path, self)
         if dlg.exec():
             self._remote_api_url = dlg.remote_api_url()
+            self._ai_python_path = dlg.ai_python_path()
             self._device = detect_device_profile()
             self._hw_pill.setText(self._device.summary_line())
 
@@ -568,14 +571,23 @@ class MainWindow(QMainWindow):
         self._progress.setValue(4)
         self._status_lbl.setText("Iniciando subproceso aislado de generación...")
 
+        prefer_ai = req.model_id != "studio-hybrid-synth"
+        prog, args, env_extra = build_worker_command(
+            "generate",
+            self._payload_tmp,
+            prefer_ai_python=prefer_ai,
+            preferred_python=self._ai_python_path,
+        )
         self._proc = QProcess(self)
+        if env_extra:
+            qenv = QProcessEnvironment.systemEnvironment()
+            for k, v in env_extra.items():
+                qenv.insert(k, v)
+            self._proc.setProcessEnvironment(qenv)
         self._proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         self._proc.readyReadStandardOutput.connect(self._on_worker_output)
         self._proc.finished.connect(self._on_worker_finished)
-        self._proc.start(
-            sys.executable,
-            ["-m", "inversemusic.workers.process_worker", "--task", "generate", "--payload-file", str(self._payload_tmp)],
-        )
+        self._proc.start(prog, args)
 
     def _cancel_worker(self) -> None:
         if self._proc is not None and self._proc.state() != QProcess.ProcessState.NotRunning:

@@ -223,3 +223,26 @@ def test_device_profile_and_gui_smoke() -> None:
     dlg.close()
     win.close()
     assert app is not None
+
+
+def test_portable_model_import_and_worker_cmd(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verifica importación de carpeta de modelo descargada y despacho de worker."""
+    from inversemusic.core.acestep_backend import find_installed_model_dir, import_model_folder, is_model_installed
+    from inversemusic.core.runtime_python import build_worker_command
+
+    models_dir = tmp_path / "models_home"
+    monkeypatch.setenv("INVERSEMUSIC_MODELS_DIR", str(models_dir))
+
+    # Simula carpeta descargada manualmente desde Hugging Face
+    dl_dir = tmp_path / "acestep-v15-xl-turbo-diffusers"
+    dl_dir.mkdir()
+    (dl_dir / "model_index.json").write_text('{"_class_name": "AceStepPipeline"}', encoding="utf-8")
+
+    imported = import_model_folder("acestep-v15-xl-turbo", dl_dir)
+    assert imported.exists()
+    assert is_model_installed("acestep-v15-xl-turbo")
+    assert find_installed_model_dir("acestep-v15-xl-turbo") is not None
+
+    prog, args, _ = build_worker_command("generate", tmp_path / "payload.json", prefer_ai_python=False)
+    assert prog
+    assert "--payload-file" in args

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inversemusic"
-version = "1.0.0"
+version = "1.0.1"
 description = "Aplicación profesional multiplataforma (macOS & Windows) para generar música original mediante Armonías Inversas (Negative Harmony + ACE-Step 1.5 XL MIT) con auditoría anti-copyright y mastering de estudio."
 readme = "README.md"
 license = "MIT"
