@@ -8,10 +8,16 @@ from typing import Any, Dict
 
 
 def emit_event(event_type: str, **payload: Any) -> None:
-    """Escribe un evento JSON en una línea por stdout con flush inmediato."""
+    """Escribe un evento JSON ASCII-safe en una línea por stdout con flush inmediato."""
+    if sys.stdout is None:
+        return
     msg: Dict[str, Any] = {"type": event_type, **payload}
-    sys.stdout.write(json.dumps(msg, ensure_ascii=False) + "\n")
-    sys.stdout.flush()
+    line = json.dumps(msg, ensure_ascii=True) + "\n"
+    try:
+        sys.stdout.write(line)
+        sys.stdout.flush()
+    except Exception:
+        pass
 
 
 def parse_event(line: str) -> Dict[str, Any] | None:

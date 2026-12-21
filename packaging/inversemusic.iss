@@ -1,6 +1,6 @@
 ; Instalador de InverseMusic para Windows 10/11 (sin necesidad de instalar Python)
 #define MyAppName "InverseMusic"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "fromanproduccion"
 #define MyAppExeName "InverseMusic.exe"
 

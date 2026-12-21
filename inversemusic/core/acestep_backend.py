@@ -224,16 +224,39 @@ def download_model(
             "Para descargar ACE-Step 1.5 instalá las dependencias de IA: pip install -e '.[ai]'"
         ) from exc
 
+    import threading
+
+    os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
     dest = get_models_root() / spec.local_dir_name
     dest.mkdir(parents=True, exist_ok=True)
     if progress_cb:
         progress_cb(0.05, f"Descargando {spec.name} ({spec.hf_repo}) — Licencia {spec.license_name}...")
 
-    local_path = snapshot_download(
-        repo_id=spec.hf_repo,
-        local_dir=str(dest),
-        resume_download=True,
-    )
+    stop_evt = threading.Event()
+
+    def _monitor_bytes() -> None:
+        expected_bytes = max(1.0, spec.disk_size_gb * (1024**3))
+        while not stop_evt.wait(1.5):
+            try:
+                total = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+                frac = min(0.95, 0.05 + 0.90 * (total / expected_bytes))
+                gb = total / (1024**3)
+                if progress_cb:
+                    progress_cb(frac, f"Descargando {spec.name}: {gb:.2f} / {spec.disk_size_gb:.1f} GB...")
+            except Exception:
+                pass
+
+    mon = threading.Thread(target=_monitor_bytes, daemon=True)
+    mon.start()
+    try:
+        local_path = snapshot_download(
+            repo_id=spec.hf_repo,
+            local_dir=str(dest),
+        )
+    finally:
+        stop_evt.set()
+        mon.join(timeout=1.0)
+
     if progress_cb:
         progress_cb(1.0, f"{spec.name} listo en {local_path}")
     return Path(local_path)

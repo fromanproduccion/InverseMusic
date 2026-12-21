@@ -77,6 +77,7 @@ class MainWindow(QMainWindow):
 
         self._proc: Optional[QProcess] = None
         self._payload_tmp: Optional[Path] = None
+        self._worker_raw_log: list[str] = []
         self._player = AudioABPlayer(self)
 
         self._build_ui()
@@ -569,6 +570,7 @@ class MainWindow(QMainWindow):
         self._btn_generate.setEnabled(False)
         self._btn_cancel.setEnabled(True)
         self._progress.setValue(4)
+        self._worker_raw_log = []
         self._status_lbl.setText("Iniciando subproceso aislado de generación...")
 
         prefer_ai = req.model_id != "studio-hybrid-synth"
@@ -603,6 +605,8 @@ class MainWindow(QMainWindow):
         for line in raw.splitlines():
             ev = parse_event(line)
             if not ev:
+                if line.strip():
+                    self._worker_raw_log.append(line)
                 continue
             etype = ev.get("type")
             if etype == "progress":
@@ -611,7 +615,13 @@ class MainWindow(QMainWindow):
             elif etype == "result" and "summary" in ev:
                 self._apply_generation_summary(ev["summary"])
             elif etype == "error":
-                QMessageBox.critical(self, "Error en generación", str(ev.get("message", "Error interno")))
+                err_msg = str(ev.get("message", "Error interno"))
+                tb = str(ev.get("traceback", ""))
+                self._worker_raw_log.append(f"ERROR: {err_msg}")
+                if tb:
+                    self._worker_raw_log.append(tb)
+                self._log_box.setPlainText("\n".join(self._worker_raw_log))
+                QMessageBox.critical(self, "Error en generación", err_msg)
 
     def _on_worker_finished(self, exit_code: int, _status) -> None:
         if self._payload_tmp:
@@ -621,6 +631,8 @@ class MainWindow(QMainWindow):
         self._btn_cancel.setEnabled(False)
         if exit_code != 0:
             self._status_lbl.setText("El subproceso finalizó con error. Revisá el registro.")
+            if self._worker_raw_log:
+                self._log_box.setPlainText("\n".join(self._worker_raw_log))
 
     def _apply_generation_summary(self, summary: dict) -> None:
         self._last_summary = summary

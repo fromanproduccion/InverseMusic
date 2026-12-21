@@ -22,14 +22,15 @@ def get_app_base_dir() -> Path:
 
 
 def _probe_python_ai(py_exe: str) -> bool:
-    """Verifica rápido si un intérprete Python externo tiene torch + (diffusers o acestep)."""
+    """Verifica rápido si un intérprete Python externo tiene torch + diffusers/acestep y deps base del worker."""
     try:
         res = subprocess.run(
             [
                 py_exe,
                 "-c",
                 "import importlib.util as u; "
-                "ok = u.find_spec('torch') is not None and (u.find_spec('diffusers') is not None or u.find_spec('acestep') is not None); "
+                "ok = all(u.find_spec(m) is not None for m in ('torch', 'numpy', 'scipy', 'soundfile')) "
+                "and (u.find_spec('diffusers') is not None or u.find_spec('acestep') is not None); "
                 "raise SystemExit(0 if ok else 1)",
             ],
             capture_output=True,
